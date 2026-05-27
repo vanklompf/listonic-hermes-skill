@@ -1,0 +1,40 @@
+# Cursor Rules for Listonic Hermes Skill
+
+## Project context
+- Building a Hermes Agent skill for Listonic shopping list integration
+- Hermes is an open-source AI agent framework by Nous Research
+- Skills are reusable procedures saved as markdown + Python files
+- This project uses Python 3 (no `python` command, only `python3`)
+
+## API conventions
+- Listonic API base: `https://api.listonic.com/api`
+- All API fields use PascalCase (`Id`, `Name`, `Checked`, `Amount`, `Unit`)
+- Auth: Bearer token via refresh token flow
+- Required header: `ClientAuthorization: Basic bGlzdG9uaWNhbmRyb2lkOmkxZldYd3dYTzZVSVdlemNaeWt4`
+- `Checked` field is 1/0, not boolean
+- IDs are strings in API, convert to int when needed
+
+## Code style
+- Use Python 3.10+ type hints (`str | None`, `list[Foo]`)
+- Use dataclasses for API models
+- Use `aiohttp` for async HTTP (not requests)
+- Handle 401 with token refresh, then retry once
+- Use snake_case in Python, PascalCase only when talking to API
+- Log with `logging.getLogger(__name__)`
+
+## Hermes skill structure
+- `SKILL.md` at root with YAML frontmatter
+- Python tools in `scripts/` or at root
+- Tools register via `registry.register()` from `tools.registry`
+- Each tool needs: name, toolset, schema, handler, check_fn
+- Schema follows OpenAI function calling format
+
+## Reference files
+- `references/api.md` — API documentation
+- `references/ha-integration.py` — Working Python client (reference)
+- `references/mcp-server.ts` — Working TypeScript MCP server (reference)
+
+## Testing
+- Test auth first, then lists, then items
+- Use `python3 -c "..."` for quick tests
+- Hermes loads skills from `~/.hermes/skills/<name>/`

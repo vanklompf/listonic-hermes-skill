@@ -67,6 +67,31 @@ This skill lets Hermes interact with your Listonic shopping lists.
 - API uses PascalCase field names internally
 - Rate limiting and retry logic built in
 
+## MCP server
+
+This repo includes a stdio MCP server for first-class tool discovery in Hermes and other MCP clients.
+
+Files:
+- `scripts/listonic_mcp_server.py` — Python MCP server exposing Listonic tools.
+- `scripts/run_listonic_mcp.sh` — launcher that loads `~/.hermes/.env` and starts the server via `uv` when available.
+
+Hermes config:
+```yaml
+mcp_servers:
+  listonic:
+    command: "/home/terion/.hermes/skills/listonic/scripts/run_listonic_mcp.sh"
+    timeout: 120
+    connect_timeout: 60
+```
+
+After changing MCP config, restart Hermes or run `/reload-mcp` in an interactive session.
+
+## Integration architecture
+
+- Current Python scripts are useful for manual smoke tests and as implementation material.
+- For first-class AI-callable tools, prefer the included MCP server unless Hermes-specific setup/platform behavior is required.
+- See `references/integration-architecture.md` for the MCP-vs-plugin tradeoff and secret-handling notes.
+
 ## Troubleshooting
 
 - **"No refresh token"** — Set `LISTONIC_REFRESH_TOKEN` in `~/.hermes/.env`

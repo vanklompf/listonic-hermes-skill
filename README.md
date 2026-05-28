@@ -10,7 +10,9 @@ This is a self-contained project for building a Hermes Agent skill that integrat
 | `references/mcp-server.md` | Working TypeScript MCP server implementation (from WavyWare/listonic-mcp) |
 | `references/ha-integration.md` | Working Home Assistant Python API client (from omelhus/ha-listonic) |
 | `scripts/listonic_client.py` | Async Python client for the Listonic API |
-| `scripts/skill.py` | Hermes skill tool registrations |
+| `scripts/listonic_mcp_server.py` | Stdio MCP server exposing Listonic tools |
+| `scripts/run_listonic_mcp.sh` | MCP launcher that loads `~/.hermes/.env` |
+| `scripts/skill.py` | Legacy Hermes skill tool registrations |
 | `SKILL.md` | Hermes skill definition (YAML frontmatter + instructions) |
 | `.cursorrules` | Cursor IDE context rules |
 | `CURSOR_GUIDE.md` | Step-by-step guide for building this in Cursor |
@@ -44,6 +46,18 @@ echo 'LISTONIC_REFRESH_TOKEN=your_token_here' >> ~/.hermes/.env
 
 Hermes auto-discovers skills under `~/.hermes/skills/` on startup.
 Load it interactively with `/skill listonic`.
+
+For native MCP tools, add the server to Hermes config:
+
+```yaml
+mcp_servers:
+  listonic:
+    command: "/home/terion/.hermes/skills/listonic/scripts/run_listonic_mcp.sh"
+    timeout: 120
+    connect_timeout: 60
+```
+
+Then restart Hermes or run `/reload-mcp`. Tools will be registered as `mcp_listonic_*`.
 
 Smoke test the client directly (no Hermes needed):
 

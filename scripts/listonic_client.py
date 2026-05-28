@@ -406,7 +406,7 @@ async def test_auth() -> None:
     try:
         await client._refresh_auth()
         assert client._access_token is not None
-        print(f"Auth OK! Token: {client._access_token[:20]}...")
+        print("Auth OK!")
         lists = await client.get_lists()
         print(f"Found {len(lists)} lists")
         for lst in lists:

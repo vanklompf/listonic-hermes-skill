@@ -1,10 +1,15 @@
 ---
 name: listonic
 description: "Manage Listonic shopping lists — read lists, add items, check them off, create/delete lists."
-version: 0.1.0
+version: 0.1.1
 author: Franek
 license: MIT
 platforms: [linux, macos, windows]
+required_environment_variables:
+  - name: LISTONIC_REFRESH_TOKEN
+    prompt: "Paste the Listonic refresh_token from the loginextended response"
+    help: "Open https://listonic.com, log in, DevTools → Network → loginextended → response.refresh_token. Store in ~/.hermes/.env as LISTONIC_REFRESH_TOKEN=... with no quotes."
+    required_for: "Listonic API access"
 metadata:
   hermes:
     tags: [shopping, listonic, groceries, todo]
@@ -36,7 +41,10 @@ This skill lets Hermes interact with your Listonic shopping lists.
    ```bash
    export LISTONIC_REFRESH_TOKEN="your_token_here"
    ```
-   Or add it to `~/.hermes/.env`
+   Or add it to `~/.hermes/.env` without quotes:
+   ```bash
+   LISTONIC_REFRESH_TOKEN=your_token_here
+   ```
 
 3. Load the skill in Hermes:
    ```
